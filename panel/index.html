@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>会话指南针</title>
+    <link rel="stylesheet" href="panel.css" />
+    <link rel="stylesheet" href="panel-v11.css" />
+  </head>
+  <body>
+    <svg class="artwork" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="art-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#966134"/><stop offset="19%" stop-color="#ffe6a5"/><stop offset="32%" stop-color="#fff4cc"/><stop offset="56%" stop-color="#bb7c31"/><stop offset="78%" stop-color="#f6cf81"/><stop offset="100%" stop-color="#9d651f"/></linearGradient>
+        <linearGradient id="art-gold" x1="0.2" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#ffeab1"/><stop offset="50%" stop-color="#f6ba53"/><stop offset="100%" stop-color="#c47626"/></linearGradient>
+        <linearGradient id="art-enamel" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#217c81"/><stop offset="48%" stop-color="#114e5e"/><stop offset="100%" stop-color="#091f34"/></linearGradient>
+        <linearGradient id="art-ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#c3e9ef"/><stop offset="100%" stop-color="#82b6c8"/></linearGradient>
+        <linearGradient id="art-ocean" x1="0" y1="0" x2="0.84" y2="1"><stop offset="0%" stop-color="#0d293e"/><stop offset="50%" stop-color="#125869"/><stop offset="100%" stop-color="#122e43"/></linearGradient>
+        <linearGradient id="art-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#baf6f1"/><stop offset="40%" stop-color="#295c63"/><stop offset="62%" stop-color="#124356"/><stop offset="100%" stop-color="#85ced3"/></linearGradient>
+        <path id="art-glint" d="M0-5Q.55-.62 4.6 0  .55.62 0 5 -.55.62-4.6 0 -.55-.62 0-5Z"/>
+        <g id="art-north">
+          <rect x="1" y="1" width="38" height="38" rx="12" fill="url(#art-enamel)" stroke="url(#art-edge)" stroke-width="1.25"/>
+          <circle cx="20" cy="20" r="12.35" fill="#04263c" fill-opacity=".38" stroke="#a6ece6" stroke-opacity=".58"/>
+          <path fill="#81ccc7" d="M8 10l12 7 11-8-8 11 7 11-10-8-11 8 8-11Z"/>
+          <path fill="#ffe4a0" d="M20 2.5l3.5 14L37 20l-13.5 3.5L20 37l-3.5-13.5L3 20l13.5-3.5Z"/>
+          <path fill="#fff5db" d="M20 2.5V20l-3.5-3.5ZM37 20H20l3.5-3.5Z"/>
+          <path fill="#ca8534" d="M20 2.5V20l3.5-3.5ZM3 20h17l-3.5-3.5Z"/>
+          <path fill="#91e4e1" d="M20 37V20l-3.5 3.5ZM37 20H20l3.5 3.5Z"/>
+          <path fill="#f4ffff" d="M20 37V20l3.5 3.5ZM3 20h17l-3.5 3.5Z"/>
+          <circle cx="20" cy="20" r="2.65" fill="#134352" stroke="#fff2bf"/>
+          <use href="#art-glint" transform="translate(31 8) scale(.67)" fill="white"/>
+        </g>
+        <g id="art-pennant">
+          <path d="M4.5 21V3.5" stroke="#ffe6aa" stroke-width="1.9" stroke-linecap="round"/>
+          <circle cx="4.5" cy="3" r="1.7" fill="#fff1c9"/>
+          <path d="M6 4q3-2 7 0 5 2.5 9 .8l-3.7 4.5 3 4q-4.5 1.8-9.4-.4Q8 11.3 6 13Z" fill="url(#art-gold)"/>
+          <path d="M6 4q3-2 7 0l-.9 9Q8 11.3 6 13Z" fill="#ffe4a2"/>
+        </g>
+        <!-- The dial stays sharp at both normal and high display scaling. -->
+        <g id="art-mariner">
+          <circle cx="64" cy="65.8" r="51.6" fill="#031629" stroke="#041827" stroke-width="2"/>
+          <circle cx="64" cy="64" r="51" fill="url(#art-brass)" stroke="#f1d69d" stroke-width=".7"/>
+          <circle cx="64" cy="64" r="48.6" fill="#69472a" stroke="#704921" stroke-width=".45"/>
+          <circle cx="64" cy="64" r="48.3" fill="url(#art-ocean)" stroke="#fff0c9" stroke-width=".85"/>
+          <circle cx="64" cy="64" r="45.1" fill="none" stroke="#ffdf9a" stroke-dasharray=".64 4.083" stroke-width="3.2"/>
+          <circle cx="64" cy="64" r="43.9" fill="none" stroke="#ffdfa0" stroke-dasharray="1.22 21.766" stroke-width="5.5"/>
+          <circle cx="64" cy="64" r="41.4" fill="none" stroke="#ead9aa" stroke-width=".48" opacity=".68"/>
+          <circle cx="64" cy="64" r="30" fill="#062237" fill-opacity=".22" stroke="#c7f8ea" stroke-width=".6" opacity=".5"/>
+          <circle cx="64" cy="64" r="24.8" fill="none" stroke="#c7f8ea" stroke-width=".8" stroke-dasharray="1.1 2.8" opacity=".52"/>
+          <!-- Cardinal letters are paths; no font or localisation dependency. -->
+          <path fill="none" stroke="#ffeabe" stroke-linejoin="round" stroke-width="1.23" d="M61.6 31v-6.4l4.8 6.4v-6.4M102.6 60.9h-4.3v6.2h4.3m-4-3.1h3.3M24.2 61l1.7 6 1.9-4.6 1.8 4.6 1.5-6M66.2 97.6c-1.5-1-4.2-.85-4.2.9 0 2 4.3 1 4.3 3.2 0 1.7-3 2-4.7.7"/>
+          <g fill="#a5d8cb" opacity=".62">
+            <path d="M64 32l4.1 27.9L96 64l-27.9 4.1L64 96l-4.1-27.9L32 64l27.9-4.1Z"/>
+            <path d="m44.8 44.8 19.2 15 19.2-15L68.2 64l15 19.2L64 68.2l-19.2 15 15-19.2Z" fill="#9be5de" opacity=".68"/>
+          </g>
+          <path fill="#18404b" d="M64 32v32l4.2-4.2ZM96 64H64l4.2 4.2ZM64 96V64l-4.2 4.2ZM32 64h32l-4.2-4.2Z"/>
+          <g transform="rotate(34 64 64)">
+            <path d="M65.5 22 75 67l-9.5 43L56 67Z" fill="#011120" opacity=".53"/>
+            <path d="M64 20 73.5 64 64 108 54.5 64Z" fill="#fff8db" stroke="#ffe7aa" stroke-linejoin="round" stroke-width=".8"/>
+            <path d="M64 20 73.5 64H64Z" fill="#db9640"/>
+            <path d="M64 20 54.5 64H64Z" fill="#ffdd8f"/>
+            <path d="M64 108 54.5 64H64Z" fill="#68b4bb"/>
+            <path d="M64 108 73.5 64H64Z" fill="#dbfcff"/>
+            <path d="M64 24v38" stroke="#fff5ce" stroke-width=".75"/>
+          </g>
+          <circle cx="64" cy="64" r="7.2" fill="#09273a"/>
+          <circle cx="64" cy="64" r="6.3" fill="url(#art-brass)"/>
+          <circle cx="64" cy="64" r="3.8" fill="url(#art-enamel)" stroke="#73492d" stroke-width=".85"/>
+          <circle cx="62.9" cy="62.6" r="1.32" fill="#d6fff7"/>
+          <path d="M19 51A47 47 0 0 1 86 23Q38 24 19 66Z" fill="white" opacity=".066"/>
+          <use href="#art-glint" transform="translate(29.5 28.3) scale(1.55)" fill="#fffbe3"/>
+          <use href="#art-glint" transform="translate(111.6 79) scale(.84)" fill="#ffe1a4"/>
+        </g>
+        <linearGradient id="art-saffron" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffeab3"/><stop offset="33%" stop-color="#f8bd53"/><stop offset="78%" stop-color="#e98b22"/><stop offset="100%" stop-color="#d67b13"/></linearGradient>
+        <linearGradient id="art-page" x1="0" y1="1" x2="1" y2=".2"><stop offset="0%" stop-color="#f3d393"/><stop offset="48%" stop-color="#fffcef"/><stop offset="100%" stop-color="#fff0c9"/></linearGradient>
+        <g id="art-book" transform="rotate(-8 18 18)">
+          <rect x="5" y="3.5" width="25" height="30" rx="4" fill="#9a4d0e"/>
+          <path d="M9 24h20v7.6H9a3.8 3.8 0 0 1 0-7.6Z" fill="url(#art-page)" stroke="#a66a21" stroke-width=".7"/>
+          <path d="M10 29.9h17" stroke="#c58735" opacity=".7" stroke-width=".8"/>
+          <path d="M20 26h5v9l-2.5-2.3L20 35Z" fill="#bc4224"/>
+          <path d="M9 3h18q3 0 3 3v19.4q0 2-2.4 2H9q-2.4 0-3.5 1.8V6.8Q5.5 3 9 3Z" fill="url(#art-saffron)" stroke="#b86d1e" stroke-width=".85"/>
+          <path d="M10 3v24.3Q7 27 5.7 29V7Q5.7 3 10 3Z" fill="#b7651a"/>
+          <path d="M11.4 4v22m2-21.5h13.1q1.8 0 1.8 1.8" fill="none" stroke="#fff0c2" stroke-width="1.05" stroke-linecap="round"/>
+          <path d="M7 9.3h3M7 21h3" stroke="#ffcc78" stroke-width="1.45"/>
+          <path d="M13.7 22 14 16l6.5-5.5 4.4 4.4-5.6 6.4Z" fill="#a95810"/>
+          <path d="M13.5 21.8 14 15.7l6.6-5.9 4 4-5.7 6.6Z" fill="#fff8dc"/>
+          <path d="m13.9 21 4.6-4.7" stroke="#b46717" stroke-width="1.05"/>
+          <circle cx="18.6" cy="16.2" r="1.25" fill="#a65c0c"/>
+          <path d="m20 10.1 2.4-2.4a1.1 1.1 0 0 1 1.5 0l2.7 2.7a1.1 1.1 0 0 1 0 1.5l-2.4 2.4Z" fill="#89471a"/>
+        </g>
+        <linearGradient id="art-carmine" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffcab0"/><stop offset="34%" stop-color="#ff805d"/><stop offset="73%" stop-color="#e64334"/><stop offset="100%" stop-color="#b42337"/></linearGradient>
+        <linearGradient id="art-rim" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ff9667"/><stop offset="28%" stop-color="#ffc1a3"/><stop offset="63%" stop-color="#ff8654"/><stop offset="100%" stop-color="#d43821"/></linearGradient>
+        <g id="art-bell" transform="rotate(10 18 18)">
+          <circle cx="18" cy="5.5" r="3.2" fill="none" stroke="#c87928" stroke-width="2.3"/>
+          <circle cx="18" cy="29" r="4.4" fill="url(#art-gold)" stroke="#b64a20" stroke-width="1"/>
+          <ellipse cx="18" cy="26.3" rx="13.3" ry="3.6" fill="#932234"/>
+          <path d="M5.2 24C9.8 19 5.1 6 18 5.6S26.4 19 30.8 24Q35.4 29.5 18 29 1 29.5 5.2 24Z" fill="url(#art-carmine)" stroke="#c83d28" stroke-width=".85"/>
+          <path d="M5 24q13 2.4 26 0l.75 1.8Q33 29 18 28.8 2.7 29 4.3 25.7Z" fill="url(#art-rim)"/>
+          <path d="M10.1 22c2.9-6.3-.1-9.6 5-13" fill="none" stroke="#ffe1c5" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M7.1 22.1q11 2.15 21.8 0" fill="none" stroke="#ffe6ae" stroke-width="1.25"/>
+          <path d="M14 4.7q4-1.5 8 0v2.1q-4-1.5-8 0Z" fill="url(#art-brass)"/>
+        </g>
+        <g id="art-chime">
+          <use href="#art-bell"/>
+          <path d="M27 4q3 1.6 4 5M5 11q-1.8 2.8-1 5.7" fill="none" stroke="#db6746" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <linearGradient id="art-cobalt" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#85dfff"/><stop offset="31%" stop-color="#4095fe"/><stop offset="81%" stop-color="#2854b5"/><stop offset="100%" stop-color="#183c87"/></linearGradient>
+        <linearGradient id="art-dial-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b6deff"/><stop offset="52%" stop-color="#f9ffff"/><stop offset="100%" stop-color="#d9e9ff"/></linearGradient>
+        <g id="art-timer">
+          <path d="M18 4v4m9.8 3.3 2.4-3" stroke="#2d548c" stroke-width="3.1"/>
+          <rect x="13.9" y="1.4" width="8.2" height="3.6" rx="1.3" fill="url(#art-gold)" stroke="#cb842e" stroke-width=".7"/>
+          <path d="m28.5 6.5 3.7 3.3" stroke="#537aca" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="18" cy="20" r="14" fill="url(#art-cobalt)" stroke="#2e62bf" stroke-width=".85"/>
+          <circle cx="18" cy="20" r="11.2" fill="url(#art-dial-blue)" stroke="#164686" stroke-width=".9"/>
+          <path d="M18 10.5a9.5 9.5 0 0 1 8.2 14.3L18 20Z" fill="#8fc3ff"/>
+          <circle cx="18" cy="20" r="9.25" fill="none" stroke="#345798" stroke-width="1.45" stroke-dasharray="1 3.843"/>
+          <path d="M18 13v7l5 3" fill="none" stroke="#194586" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m15.5 22.6 8.4-8.4" stroke="#f07724" stroke-linecap="round" stroke-width="1.35"/>
+          <circle cx="18" cy="20" r="1.9" fill="#fa812d"/>
+          <path d="M6.2 16.8q1.6-6.3 8-8.6" stroke="#d8f9ff" fill="none" stroke-width="1.2" stroke-linecap="round"/>
+        </g>
+        <linearGradient id="art-amethyst" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ebcfff"/><stop offset="37%" stop-color="#a980ff"/><stop offset="80%" stop-color="#7843da"/><stop offset="100%" stop-color="#5033a9"/></linearGradient>
+        <linearGradient id="art-facet" x1="0" y1="0" x2=".7" y2="1"><stop offset="0%" stop-color="#ad7df9"/><stop offset="50%" stop-color="#8059e8"/><stop offset="100%" stop-color="#5233a5"/></linearGradient>
+        <g id="art-gem">
+          <path d="M3 14.7 9 6.4Q10 5 11 5h14q1 0 2.1 1.4l6 8.3Q34 16 32.7 17.3L19.2 32q-1.2 1.2-2.4 0L3.3 17.3Q2 16 3 14.7Z" fill="url(#art-amethyst)" stroke="#7341bf" stroke-width=".9"/>
+          <path d="m3.1 15.6 8-10.1-.8 10.1 7.7 17Z" fill="#8d57e7"/>
+          <path d="M10.3 15.6 18 5.2l7.8 10.4Z" fill="#ecdfff"/>
+          <path d="m3 15.6 8-10 7-.4-7.7 10.4Z" fill="#c898ff"/>
+          <path d="m18 5.2 7.5.3.3 10.1Z" fill="#9361eb"/>
+          <path d="m18 32.5 7.8-16.9h7.1Z" fill="#6032bd"/>
+          <path d="m18 32.5-7.7-16.9h15.5Z" fill="url(#art-facet)"/>
+          <path d="m18 32.5-7.7-16.9H18Z" fill="#b78eff" fill-opacity=".75"/>
+          <path d="M3.3 15.6h29.4M10.3 15.6 18 5.4l7.8 10.2" fill="none" stroke="#fff1ff" stroke-opacity=".75" stroke-width="1"/>
+          <use href="#art-glint" transform="translate(10.3 14.9) scale(1.25)" fill="white"/>
+        </g>
+        <linearGradient id="art-slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#bacae5"/><stop offset="56%" stop-color="#788dab"/><stop offset="100%" stop-color="#475f7e"/></linearGradient>
+        <g id="art-message">
+          <path d="M15 11h10q9 0 9 9 0 4-3 7l1 5.2-6-2.8h-8q-9 0-9-9Q9 11 15 11Z" fill="url(#art-ice)" stroke="#7195aa" stroke-width=".95"/>
+          <path d="M3 15C3 8 8 4 16 4s14 4 14 11-6 12-14 12l-3-.2-8 4.4 1.6-7.6Q3 20.8 3 15Z" fill="url(#art-slate)" stroke="#536887" stroke-width=".9"/>
+          <path d="M6.4 12.5Q8 7.6 14 6.9" fill="none" stroke="white" stroke-width="1.3" stroke-opacity=".6" stroke-linecap="round"/>
+          <path d="M15 11c-4 0-6 2.7-6 6q0 3 3 3c3.7 0 3.8-5 .7-5.3q.5-1.5 2.3-2Zm8 0c-4 0-6 2.7-6 6q0 3 3 3c3.7 0 3.8-5 .7-5.3q.5-1.5 2.3-2Z" fill="#fffef6"/>
+        </g>
+        <g id="art-pen" stroke="none">
+          <path d="m3 21 2.2-11 9.5-4.5 4.4 4.4L14 19Z" fill="currentColor" fill-opacity=".21"/>
+          <path d="m3 21 2.4-10.7 9.3-4.8 4 4L14 19ZM4 20l5.7-5.7M13 6.2l4.7 4.7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+          <path d="M13.3 5.3 17 1.6q.9-.9 2.3.4l2.7 2.7q1.3 1.4.4 2.3l-3.7 3.7Z" fill="currentColor"/>
+          <circle cx="10.6" cy="13.5" r="1.85" fill="currentColor"/>
+        </g>
+        <!-- All action and file symbols use the same 24-unit grid. -->
+        <g id="art-write" stroke="none">
+          <use href="#art-pen" transform="translate(-1 -1) scale(.9)"/>
+          <path d="M18.4 13.6V22m-4.2-4.2h8.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+        <g id="art-confirm">
+          <circle cx="12" cy="12" r="10.4" stroke="none" fill="currentColor" opacity=".14"/>
+          <path d="m5.5 12.5 4 4 9-9" stroke-width="2.7"/>
+        </g>
+        <g id="art-reopen">
+          <path d="M5 10a8 8 0 1 1 1.5 8.2" stroke-width="2.35"/>
+          <path d="M4 4v7l6.5-1.7Z" fill="currentColor" stroke-width="1.5"/>
+        </g>
+        <g id="art-pause" fill="currentColor" stroke="none">
+          <rect x="5" y="3" width="5" height="18" rx="2"/>
+          <rect x="14" y="3" width="5" height="18" rx="2" opacity=".7"/>
+        </g>
+        <path id="art-play" d="M5 4q0-2.1 2-1l14 8q1.7 1 0 2L7 21q-2 1.1-2-1Z" fill="currentColor" stroke="none"/>
+        <g id="art-jump" stroke="none" fill="currentColor">
+          <path d="M2.8 3.4Q2 3.4 2 5v10q0 2.7 2.8 2.7H6l-1 4 6.1-4H19q3 0 3-3V6q0-3-3-3Z" opacity=".16"/>
+          <path d="M2.8 11 11 3.6V8c6.8.2 10.6 3.5 10.5 11.8-2.6-4.4-5.2-6.5-10.5-6.1V18Z"/>
+        </g>
+        <g id="art-folder" stroke="none">
+          <path d="M1.1 5a2 2 0 0 1 2-2h6l2.6 2.8H20q2.2 0 2.2 2V18q0 2.2-2.3 2.2H3.4Q1 20.2 1 18Z" fill="#bc711e"/>
+          <path d="M3.3 7.2H20v6.4H3.3Z" fill="#fff8dd"/>
+          <path d="M1.7 19.2 4 10.6q.25-1.1 1.7-1.1h16q2 0 1.4 2L21 19q-.5 1.3-2.2 1.3H3.3Z" fill="url(#art-saffron)" stroke="#d89029" stroke-width=".9"/>
+        </g>
+        <g id="art-picture" stroke="none">
+          <rect x="1" y="2" width="22" height="20" rx="4" fill="url(#art-cobalt)"/>
+          <circle cx="16.6" cy="8.3" r="3" fill="#ffeb96"/>
+          <path d="M1 16 8 9l8 10 7-4v3q0 4-4 4H5q-4 0-4-4Z" fill="#ddfcfa"/>
+          <path d="m7 22 10-10 6 5q0 5-4 5Z" fill="#63dac0"/>
+        </g>
+        <g id="art-document" stroke="none">
+          <path d="M3 4q0-3 3-3h9l6 6v13q0 3-3 3H6q-3 0-3-3Z" fill="url(#art-cobalt)"/>
+          <path d="M15 1v6h6" fill="#e1f8ff"/>
+          <path d="M7.5 11h9m-9 4h9m-9 4h5" fill="none" stroke="#fff" stroke-width="1.65" stroke-linecap="round"/>
+        </g>
+        <g id="art-data" stroke="none">
+          <rect x="2" y="1.6" width="20" height="20.8" rx="4.2" fill="#16866c"/>
+          <path d="M7 17v-4m5 4V7m5 10v-7" stroke="#e7fff3" stroke-width="2.7" stroke-linecap="round"/>
+        </g>
+        <g id="art-audio" stroke="none">
+          <path d="M10 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.7"/>
+          <path d="M10 6.5 21 4v4l-11 2.5Z" fill="currentColor"/>
+          <ellipse cx="6.7" cy="18.2" rx="4.6" ry="3.8" fill="currentColor"/>
+          <ellipse cx="17.8" cy="16" rx="4.5" ry="3.7" fill="currentColor"/>
+        </g>
+        <g id="art-movie" stroke="none">
+          <rect x="1" y="3" width="22" height="18" rx="4.5" fill="url(#art-facet)"/>
+          <path d="M9.5 7.3v9.4l7.5-4.7Z" fill="#fff"/>
+        </g>
+        <g id="art-source-code">
+          <path d="m7.3 6-6 6 6 6m9.4 0 6-6-6-6M14 3l-4 18" stroke-width="2.6"/>
+        </g>
+        <g id="art-package" stroke="none">
+          <path d="m12 1 10.2 5.2v11.6L12 23 1.8 17.8V6.2Z" fill="url(#art-gold)"/>
+          <path d="M12 12 22.2 6.2v11.6L12 23Z" fill="#b7722b"/>
+          <path d="M12 12 1.8 6.2 12 1l10.2 5.2Z" fill="#ffdf9f"/>
+          <path d="m7.8 3.4 10.4 5.1v5.1L15.6 15V9.7L5.4 4.4Z" fill="#955b25"/>
+        </g>
+        <g id="art-project" stroke="none">
+          <path d="m12 1 11 6.5L12 14 1 7.5Z" fill="#b596ff"/>
+          <path d="M12 14 1 7.5v9L12 23Z" fill="#895adc"/>
+          <path d="M12 14 23 7.5v9L12 23Z" fill="#6230b3"/>
+        </g>
+      </defs>
+    </svg>
+    <div class="app" id="app" aria-busy="true">
+      <header class="bar" id="bar">
+        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#art-north"/></svg>
+        <div class="bar-text">
+          <span class="bar-kicker">当前会话</span>
+          <span class="bar-title" id="title">正在读取…</span>
+        </div>
+        <button class="btn" id="to-goal" type="button" aria-controls="goal" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 8-12 8 12-8-3Z" fill="currentColor" fill-opacity=".2"/><path d="M6 20h12"/></svg>回到目标
+        </button>
+        <button class="icon-btn" id="refresh" type="button" aria-label="刷新" title="刷新">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M3.5 10A8.7 8.7 0 0 1 19 6.7l1.3 2.2m.2 5.1A8.7 8.7 0 0 1 5 17.3l-1.3-2.2"/>
+            <path d="m20 3 .3 5.9-5.7-1.1M4 21l-.3-5.9 5.7 1.1"/>
+          </svg>
+        </button>
+      </header>
+
+      <main class="body">
+        <div class="view" id="view-loading">
+          <div class="skeleton" aria-hidden="true">
+            <span class="sk sk-s"></span>
+            <span class="sk"></span>
+            <span class="sk sk-m"></span>
+          </div>
+          <span class="sr-only">正在读取当前会话</span>
+        </div>
+
+        <div class="view" id="view-ready" hidden>
+          <section class="goal" id="goal" aria-labelledby="goal-label" tabindex="-1">
+            <svg class="chart" viewBox="0 0 360 150" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+              <g fill="none" stroke="#90dad7" stroke-width=".6" opacity=".33">
+                <ellipse cx="284" cy="75" rx="131" ry="31" transform="rotate(-32 284 75)"/>
+                <ellipse cx="284" cy="75" rx="148" ry="45" transform="rotate(-32 284 75)" stroke-dasharray="1.5 3"/>
+                <path d="M85 150Q330-160 361 100M192 0Q183 116 360 149M145 156C202 60 345 111 350-4"/>
+                <circle cx="284" cy="75" r="73"/>
+                <circle cx="284" cy="75" r="80" stroke-dasharray="1 6"/>
+              </g>
+              <path fill="none" stroke="#ffe5b1" stroke-width=".65" opacity=".38" d="m139 125 32-7 24-28 6-29 22-18-18-19 20-14m-17 125 30-4 17 14 49-1 21-20 28-5"/>
+              <g fill="#ffdf9e">
+                <circle cx="171" cy="118" r="1.35"/><circle cx="195" cy="90" r="1.15"/><circle cx="201" cy="61" r="1.2"/><circle cx="205" cy="24" r="1.1"/>
+                <circle cx="238" cy="131" r="1.3"/><circle cx="325" cy="124" r="1.3"/><circle cx="304" cy="144" r="1"/>
+                <use href="#art-glint" transform="translate(223 43) scale(1.1)"/>
+                <use href="#art-glint" transform="translate(208 135) scale(.85)"/>
+                <use href="#art-glint" transform="translate(341 17) scale(1.25)"/>
+              </g>
+              <path d="M135 21h1m28 71h1m-16 14h1m31-66h1m39-26h1m39-3h1m-75 113h1m35-15h1m49 28h1m54-114h1m18 58h1m-14 56h1m-179-6h1" stroke-linecap="round" stroke="#cefff7" stroke-width="1.45" opacity=".75"/>
+            </svg>
+            <svg class="rose" viewBox="0 0 128 128" aria-hidden="true" focusable="false"><use href="#art-mariner"/></svg>
+            <div class="goal-head">
+              <h2 class="label" id="goal-label">
+                <svg class="pennant" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#art-pennant"/></svg>核心目标
+              </h2>
+              <span class="badge" id="badge" hidden></span>
+            </div>
+            <p class="goal-text" id="goal-text"></p>
+
+            <form class="edit" id="edit-form" hidden novalidate>
+              <label class="sr-only" for="goal-input">编辑核心目标</label>
+              <textarea
+                id="goal-input"
+                rows="4"
+                spellcheck="false"
+                aria-describedby="counter edit-hint"
+              ></textarea>
+              <div class="edit-meta">
+                <span class="hint" id="edit-hint">Ctrl+Enter 保存 · Esc 取消</span>
+                <span class="counter" id="counter" aria-live="polite"></span>
+              </div>
+              <div class="actions">
+                <button class="btn btn-primary" id="save" type="submit">保存并固定</button>
+                <button class="btn" id="cancel" type="button">取消</button>
+              </div>
+            </form>
+
+            <div class="actions" id="goal-actions">
+              <button class="btn btn-primary" id="edit" type="button"><svg class="nib" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#art-pen"/></svg>编辑目标</button>
+              <button class="btn btn-quiet" id="reset" type="button" hidden>恢复自动提取</button>
+            </div>
+          </section>
+
+          <section class="memo" id="memo" aria-labelledby="memo-label">
+            <div class="sec-head">
+              <h2 class="label" id="memo-label">
+                <svg class="section-icon" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><use href="#art-book"/></svg>给自己的便签
+              </h2>
+              <button class="mini-btn" id="memo-edit" type="button">写便签</button>
+            </div>
+            <p class="memo-text" id="memo-text" hidden></p>
+            <form class="edit memo-form" id="memo-form" hidden novalidate>
+              <label class="sr-only" for="memo-input">编辑便签</label>
+              <textarea id="memo-input" rows="3" spellcheck="false" aria-describedby="memo-counter memo-hint"></textarea>
+              <div class="edit-meta">
+                <span class="hint" id="memo-hint">Ctrl+Enter 保存 · Esc 放弃</span>
+                <span class="counter" id="memo-counter" aria-live="polite"></span>
+              </div>
+              <div class="actions">
+                <button class="btn btn-primary" id="memo-save" type="submit">保存</button>
+                <button class="btn" id="memo-cancel" type="button">取消</button>
+                <button class="btn btn-quiet" id="memo-clear" type="button" hidden>清空</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="decide" id="decide" aria-labelledby="decide-label">
+            <div class="sec-head">
+              <h2 class="label" id="decide-label">
+                <svg class="section-icon" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><use href="#art-chime"/></svg>等我拍板
+              </h2>
+              <span class="count" id="decide-count"></span>
+            </div>
+            <p class="quiet-line" id="decide-empty" hidden>暂无待拍板</p>
+            <ol class="decide-list" id="decide-list"></ol>
+          </section>
+
+          <section class="recap" id="recap" aria-labelledby="recap-label" hidden>
+            <div class="sec-head">
+              <h2 class="label">
+                <svg class="section-icon" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><use href="#art-timer"/></svg><span id="recap-label">最近进展</span>
+              </h2>
+              <span class="tag" id="recap-tag" hidden>自动摘录</span>
+              <button class="mini-btn" id="recap-seen" type="button" hidden>已看过</button>
+            </div>
+            <p class="meta-line" id="recap-meta"></p>
+            <ul class="recap-list" id="recap-list"></ul>
+            <p class="quiet-line" id="recap-empty" hidden></p>
+          </section>
+
+          <section class="files" id="files" aria-labelledby="files-label" hidden>
+            <div class="sec-head">
+              <h2 class="label" id="files-label">
+                <svg class="section-icon" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><use href="#art-gem"/></svg>成果
+              </h2>
+              <span class="count" id="files-count"></span>
+            </div>
+            <ul class="file-list" id="file-list"></ul>
+            <button class="link-btn" id="files-more" type="button" aria-expanded="false" aria-controls="file-list" hidden></button>
+          </section>
+
+          <p class="activity-note" id="activity-note" hidden></p>
+          <p class="v11-error" id="v11-error" role="alert" hidden></p>
+
+          <section class="orig orig-bottom" aria-labelledby="orig-label">
+            <h2 class="label" id="orig-label">
+              <svg class="section-icon" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><use href="#art-message"/></svg>原始提问
+            </h2>
+            <p class="orig-text is-clamped" id="orig-text"></p>
+            <button
+              class="link-btn"
+              id="toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="orig-text"
+              hidden
+            >展开全文</button>
+          </section>
+
+          <p class="note" id="note" hidden></p>
+        </div>
+
+        <div class="view empty" id="view-empty" hidden>
+          <svg class="empty-mark" viewBox="0 0 128 128" aria-hidden="true" focusable="false"><use href="#art-mariner"/></svg>
+          <p class="empty-title" id="empty-title"></p>
+          <p class="empty-note" id="empty-note" hidden></p>
+        </div>
+
+        <p class="error" id="error" role="alert" hidden></p>
+      </main>
+
+      <div class="sr-only" id="live" aria-live="polite"></div>
+    </div>
+    <script src="panel-v11.js"></script>
+    <script src="panel.js"></script>
+  </body>
+</html>

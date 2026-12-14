@@ -1,0 +1,47 @@
+{
+  "manifestVersion": 2,
+  "id": "compass",
+  "name": "Compass 会话指南针",
+  "version": "1.1.5",
+  "description": "跟随当前聊天显示目标、进展、待确认问题、个人便签和成果。点「定位」回到聊天原文，点「文件夹」查看本地文件。",
+  "engines": {
+    "orca": ">=1.4.309"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "worker.mjs",
+  "contributes": {
+    "panels": [
+      {
+        "id": "compass",
+        "title": "会话指南针",
+        "icon": {
+          "path": "M12 1.4 14.6 9.4 22.6 12 14.6 14.6 12 22.6 9.4 14.6 1.4 12 9.4 9.4Z M3.9 7.6A9.2 9.2 0 0 1 7.6 3.9 M16.4 3.9A9.2 9.2 0 0 1 20.1 7.6 M20.1 16.4A9.2 9.2 0 0 1 16.4 20.1 M7.6 20.1A9.2 9.2 0 0 1 3.9 16.4"
+        },
+        "entry": "panel/index.html",
+        "ui": "html"
+      }
+    ],
+    "commands": [
+      {
+        "id": "compass.open",
+        "title": "会话指南针 · 查看当前目标"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "focus",
+        "text": "主线",
+        "icon": "flag",
+        "alignment": "right",
+        "command": "compass.open",
+        "tooltip": "打开会话指南针"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    }
+  ]
+}
