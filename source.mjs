@@ -83,6 +83,13 @@ export function openSource(root = localRoot()) {
       WHERE i.session_id=? AND i.epoch=? AND i.sequence>? AND i.hidden=0
         AND i.root=1 AND i.subagent_row=0 AND i.kind='message' AND i.message_role='user'
         AND i.command_entry=0 AND (a.item_id IS NULL OR a.admitted_personal=1)
+        -- Forwarded messages and notices may lack a submission record.
+        -- Keep malformed candidates so the reader still fails closed.
+        AND CASE WHEN json_valid(i.payload_json) THEN
+          json_extract(i.payload_json,'$.body.from') IS NULL
+          AND json_extract(i.payload_json,'$.body.orcaNotice') IS NULL
+          AND COALESCE(json_extract(i.payload_json,'$.body.stoppedBeforeStart'),0)=0
+        ELSE 1 END
       ORDER BY i.ordinal LIMIT 1`)
     let last, collect, turn
     function read(force = false) {

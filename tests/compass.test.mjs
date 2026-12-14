@@ -75,6 +75,18 @@ function fixture(t) {
   return { reader, select, add, set, profile, root, layout, journal }
 }
 
+test('A forwarded message, notice or stopped prompt cannot become the goal', t => {
+  const {reader,set,add}=fixture(t)
+  set(['activeGroupIdByWorktree','w'],'right')
+  let index=0
+  for (const marker of [{from:'relay'}, {orcaNotice:true}, {stoppedBeforeStart:true}]) {
+    add('new',++index,'',{body:{role:'user',blocks:[{type:'text',text:'automated event'}],...marker}})
+    assert.equal(reader.read().status,'empty')
+  }
+  add('new',++index,'整理布展清单')
+  assert.equal(reader.read().original,'整理布展清单')
+})
+
 test('Other surfaces and unsupported message shapes do not expose stale content', t => {
   const {reader,layout,journal} = fixture(t)
   assert.equal(reader.read().status,'ready')
